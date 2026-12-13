@@ -1,6 +1,5 @@
 
 
-
 #ifndef H4X_SYSCALL_H
 #define H4X_SYSCALL_H
 
@@ -27,7 +26,8 @@
 #define SYS_uptime    21
 #define SYS_enter_child 22
 #define SYS_leave_child 23
-#define NSYSCALL      24
+#define SYS_getppid    24
+#define NSYSCALL      25
 
 struct trapframe;
 void syscall(struct trapframe *tf);

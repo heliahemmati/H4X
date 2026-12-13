@@ -1,6 +1,5 @@
 
 
-
 #include "types.h"
 #include "param.h"
 #include "proc.h"
@@ -76,6 +75,14 @@ int sys_pwd(struct trapframe *tf) {
 int sys_uptime(struct trapframe *tf) {
   (void)tf;
   return (int)ticks_now();
+}
+
+int sys_getppid(struct trapframe *tf) {
+  (void)tf;
+  struct proc *p = myproc();
+  if (!p) return -1;
+  if (p->parent_pid == 0) return -1;
+  return p->parent_pid;
 }
 
 int sys_enter_child(struct trapframe *tf) {

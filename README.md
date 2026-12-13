@@ -223,6 +223,7 @@ rm PATH
 ps
 sleep TICKS
 uptime
+getppid
 history
 shell
 fork-demo
@@ -234,10 +235,12 @@ exit
 program linked into the image; it prints a greeting and optionally a name.
 
 `sleep` pauses the current process for the requested number of timer ticks.
-The `shell` command creates a nested shell process. Each nested shell has its
-own process identifier and prompt level. `history` displays the active shell
-levels and their process identifiers. `exit` leaves the current nested shell
-and returns to its parent; leaving the root shell shuts down the guest.
+`getppid` prints the current process's parent PID (`-1` is reported if the
+kernel cannot determine it). The `shell` command creates a nested shell
+process. Each nested shell has its own process identifier and prompt level.
+`history` displays the active shell levels and their process identifiers. `exit`
+leaves the current nested shell and returns to its parent; leaving the root shell
+shuts down the guest.
 
 ## Tests
 

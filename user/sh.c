@@ -1,6 +1,5 @@
 
 
-
 #include "user.h"
 
 #define MAX_SHELL_LEVELS 8
@@ -68,6 +67,7 @@ static void help(void) {
   uputs("  ps              list processes\n");
   uputs("  sleep TICKS     pause this shell for timer ticks\n");
   uputs("  uptime          print elapsed timer ticks\n");
+  uputs("  getppid         print parent process ID\n");
   uputs("\nShell:\n");
   uputs("  echo TEXT       print text\n");
   uputs("  hello [NAME]    run the C hello example\n");
@@ -200,6 +200,10 @@ void sh_main(void) {
       }
     } else if (!ustrcmp(argv[0], "uptime")) {
       uprintf("%d ticks\n", uptime());
+    } else if (!ustrcmp(argv[0], "getppid")) {
+      int parent_pid = getppid();
+      if (parent_pid < 0) uputs("getppid: could not determine parent process\n");
+      else uprintf("%d\n", parent_pid);
     } else uprintf("unknown command: %s\n", argv[0]);
   }
 }
